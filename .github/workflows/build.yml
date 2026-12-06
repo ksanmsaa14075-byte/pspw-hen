@@ -15,13 +15,14 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld make cmake git
+          sudo apt-get install -y build-essential clang-18 lld-18 make cmake git
 
       - name: Setup PS4 SDK
         run: |
-          # رابط الـ SDK الرسمي والصحيح
-          git clone https://github.com/ps4-payload-sdk/ps4-payload-sdk.git /opt/sdk
-          cd /opt/sdk && make install
+          # استخدام المستودع الصحيح
+          git clone https://github.com/ps4-payload-dev/sdk.git /opt/sdk
+          cd /opt/sdk
+          make DESTDIR=/opt/ps4-payload-sdk install
 
       - name: Clone OpenGoldHEN
         run: |
@@ -29,8 +30,8 @@ jobs:
 
       - name: Build Payload
         run: |
-          export PS4_PAYLOAD_SDK=/opt/sdk
-          export PATH=$PATH:/opt/sdk/bin
+          export PS4_PAYLOAD_SDK=/opt/ps4-payload-sdk
+          export PATH=$PATH:/opt/ps4-payload-sdk/bin
           cd src-open/src/kpayload
           make
 
