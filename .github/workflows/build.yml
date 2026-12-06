@@ -19,7 +19,8 @@ jobs:
 
       - name: Setup PS4 SDK
         run: |
-          git clone https://github.com/ps4dev/ps4-payload-sdk.git /opt/sdk
+          # رابط الـ SDK الرسمي والصحيح
+          git clone https://github.com/ps4-payload-sdk/ps4-payload-sdk.git /opt/sdk
           cd /opt/sdk && make install
 
       - name: Clone OpenGoldHEN
